@@ -67,7 +67,7 @@ int main(int argc, char *argv[])
         if (!loadFirmware(filename, dir))
         {
             qCritical("Firmware file is bad");
-            return 2;
+            a.exit(2);
         }
 
         ObjnetMaster *master = new ObjnetMaster(new UdpOnbInterface());
@@ -86,7 +86,7 @@ int main(int argc, char *argv[])
                 else
                 {
                     qCritical() << "Can't establish ONB connection";
-                    exit(3);
+                    a.exit(3);
                 }
                 return;
             }
@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
                 if (!upg->deviceCount())
                 {
                     qCritical() << "No devices to upgrade";
-                    exit(4);
+                    a.exit(4);
                 }
                 else
                 {
@@ -119,7 +119,12 @@ int main(int argc, char *argv[])
         });
     }
 
-    return a.exec();
+    int result = a.exec();
+
+//    if (result)
+        this_thread::sleep_for(1s);
+
+    return result;
 }
 
 
